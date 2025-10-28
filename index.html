@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Student Portal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">Profile</a>
+                    </li>
+                </ul>
+                <div class="mode-toggle text-light" id="modeToggle">🌙 Dark Mode</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8">
+                <h2>Student Dashboard</h2>
+                <p class="lead">Welcome back, Ashen Perera!</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Current GPA</h5>
+                                <h2 class="text-primary">3.75</h2>
+                                <p class="card-text">Maintain your academic standing!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Enrolled Courses</h5>
+                                <h2 class="text-primary">5</h2>
+                                <p class="card-text">View your course schedule</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Upcoming Assignments</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush" id="assignmentList">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Computer Science Project
+                                <span class="badge bg-warning">Due: 3 days</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Mathematics Quiz
+                                <span class="badge bg-danger">Due: Tomorrow</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                English Essay
+                                <span class="badge bg-primary">Due: 1 week</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-outline-primary mt-3" id="addAssignmentBtn">Add New Assignment</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Quick Links</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="courses.html" class="btn btn-outline-primary">View Courses</a>
+                            <a href="profile.html" class="btn btn-outline-primary">Update Profile</a>
+                            <button class="btn btn-outline-primary" id="gpaCalculatorBtn">GPA Calculator</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Announcements</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <strong>Registration Opens:</strong> Spring semester registration begins next Monday.
+                        </div>
+                        <div class="alert alert-warning">
+                            <strong>Campus Closure:</strong> Library will be closed this Saturday for maintenance.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Student Information Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <script>
+        // Dashboard specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add assignment functionality
+            document.getElementById('addAssignmentBtn').addEventListener('click', function() {
+                const assignmentName = prompt('Enter assignment name:');
+                if (assignmentName) {
+                    const dueDate = prompt('Enter due date (e.g., "Tomorrow", "Next week"):');
+                    const listItem = document.createElement('li');
+                    listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+                    listItem.innerHTML = `
+                        ${assignmentName}
+                        <span class="badge bg-secondary">Due: ${dueDate}</span>
+                    `;
+                    document.getElementById('assignmentList').appendChild(listItem);
+                }
+            });
+            
+            // GPA Calculator functionality
+            document.getElementById('gpaCalculatorBtn').addEventListener('click', function() {
+                const numCourses = parseInt(prompt('How many courses would you like to calculate?'));
+                if (isNaN(numCourses) || numCourses <= 0) return;
+                
+                let totalPoints = 0;
+                let totalCredits = 0;
+                
+                for (let i = 1; i <= numCourses; i++) {
+                    const grade = prompt(`Enter grade for course ${i} (A, B, C, D, F):`).toUpperCase();
+                    const credits = parseInt(prompt(`Enter credit hours for course ${i}:`));
+                    
+                    let points;
+                    switch(grade) {
+                        case 'A': points = 4; break;
+                        case 'B': points = 3; break;
+                        case 'C': points = 2; break;
+                        case 'D': points = 1; break;
+                        default: points = 0;
+                    }
+                    
+                    totalPoints += points * credits;
+                    totalCredits += credits;
+                }
+                
+                const gpa = totalPoints / totalCredits;
+                alert(`Your calculated GPA is: ${gpa.toFixed(2)}`);
+            });
+        });
+    </script>
+</body>
+</html>
